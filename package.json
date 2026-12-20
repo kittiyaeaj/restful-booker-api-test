@@ -1,0 +1,25 @@
+{
+  "name": "restful-booker-api-test",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kittiyaeaj/restful-booker-api-test.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/kittiyaeaj/restful-booker-api-test/issues"
+  },
+  "homepage": "https://github.com/kittiyaeaj/restful-booker-api-test#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "dotenv": "^18.0.10"
+  }
+}
