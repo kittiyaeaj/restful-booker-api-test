@@ -10,6 +10,9 @@ export class BookingApi {
   createToken(username: string, password: string) {
     return this.request.post('/auth', { data: { username, password } });
   }
+  createTokenWithBody(data: object) {
+  return this.request.post('/auth', { data });
+}
 
   createBooking(data: object) {
     return this.request.post('/booking', { data });
