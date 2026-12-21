@@ -18,6 +18,13 @@ export class BookingApi {
     return this.request.post('/booking', { data });
   }
 
+  createBookingRaw(body: string) {
+  return this.request.post('/booking', {
+    data: body,
+    headers: { 'Content-Type': 'application/json' },
+  });
+}
+
   getBookingIds(params?: Record<string, string>) {
     return this.request.get('/booking', { params });
   }
@@ -42,4 +49,5 @@ export class BookingApi {
   private authHeader(token?: string): Record<string, string> {
     return token ? { Cookie: `token=${token}` } : {};
   }
+
 }
