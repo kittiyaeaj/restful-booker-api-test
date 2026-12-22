@@ -30,7 +30,7 @@ I explored the API in Postman first (status codes, auth, how the data behaves), 
 
 Details: [docs/bug-reports.md](docs/bug-reports.md)
 
-The two tests check what the API does now (200, and totalpricesaved asnull), and are tagged as known bugs in the report. If the API gets fixed, or starts failing in a different way, CI goes red and the test needs to be updated.
+The two tests check what the API does now (200, and `totalprice` saved as `null`), and are tagged as known bugs in the report. If the API gets fixed, or starts failing in a different way, CI goes red and the test needs to be updated.
 
 ## Setup
 

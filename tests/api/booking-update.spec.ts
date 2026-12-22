@@ -18,6 +18,9 @@ test('PUT-01 update with token changes all fields', async ({ bookingApi, booking
   const response = await bookingApi.updateBooking(booking.id, updatedData, token);
   expect(response.status()).toBe(200);
   expect(await response.json()).toEqual(updatedData);
+
+  const saved = await bookingApi.getBooking(booking.id);
+  expect(await saved.json()).toEqual(updatedData);
 });
 
 test('PUT-02 update with Basic auth changes all fields', async ({ bookingApi, booking }) => {
@@ -26,6 +29,9 @@ test('PUT-02 update with Basic auth changes all fields', async ({ bookingApi, bo
   );
   expect(response.status()).toBe(200);
   expect(await response.json()).toEqual(updatedData);
+
+  const saved = await bookingApi.getBooking(booking.id);
+  expect(await saved.json()).toEqual(updatedData);
 });
 
 test('PUT-03 update without token is rejected and data is unchanged', async ({ bookingApi, booking }) => {
@@ -62,6 +68,9 @@ test('PATCH-01 partial update changes only the sent fields', async ({ bookingApi
   const response = await bookingApi.partialUpdateBooking(booking.id, patch, token);
   expect(response.status()).toBe(200);
   expect(await response.json()).toEqual({ ...booking.data, ...patch });
+
+  const saved = await bookingApi.getBooking(booking.id);
+  expect(await saved.json()).toEqual({ ...booking.data, ...patch });
 });
 
 test('PATCH-02 partial update without token is rejected and data is unchanged', async ({ bookingApi, booking }) => {
@@ -109,5 +118,8 @@ test('IDEM-02 second DELETE of the same id returns 405', async ({ bookingApi, bo
   const first = await bookingApi.deleteBooking(booking.id, token);
   const second = await bookingApi.deleteBooking(booking.id, token);
   expect(first.status()).toBe(201);
-  expect(second.status()) .toBe(405);
+  expect(second.status()).toBe(405);
+
+  const after = await bookingApi.getBooking(booking.id);
+  expect(after.status()).toBe(404);
 });
