@@ -1,5 +1,4 @@
 import { test, expect } from '../fixtures';
-import { requireEnv } from '../utils/env';
 import { bookingData } from '../utils/test-data';
 
 test('CRT-01 valid booking data creates a new booking', async ({ bookingApi}) => {
