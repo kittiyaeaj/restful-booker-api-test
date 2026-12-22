@@ -10,7 +10,6 @@ test('AUTH-01 valid credentials return a token', async ({ bookingApi }) => {
     expect(body.token).toBeTruthy();
     expect(typeof body.token).toBe('string');
 
-
 });
 test('AUTH-02 invalid credentials return an error', async ({ bookingApi }) => {
     const response = await bookingApi.createToken(USERNAME, 'wrongpassword');

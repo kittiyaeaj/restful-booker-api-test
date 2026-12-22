@@ -1,7 +1,7 @@
 import { APIRequestContext } from '@playwright/test';
 
 export class BookingApi {
-  constructor(private request: APIRequestContext) {}
+  constructor(private request: APIRequestContext) { }
 
   ping() {
     return this.request.get('/ping');
@@ -11,11 +11,18 @@ export class BookingApi {
     return this.request.post('/auth', { data: { username, password } });
   }
   createTokenWithBody(data: object) {
-  return this.request.post('/auth', { data });
-}
+    return this.request.post('/auth', { data });
+  }
 
   createBooking(data: object) {
     return this.request.post('/booking', { data });
+  }
+
+  createBookingRaw(body: string) {
+    return this.request.post('/booking', {
+      data: body,
+      headers: { 'Content-Type': 'application/json' },
+    });
   }
 
   getBookingIds(params?: Record<string, string>) {
@@ -30,6 +37,11 @@ export class BookingApi {
     return this.request.put(`/booking/${id}`, { data, headers: this.authHeader(token) });
   }
 
+  updateBookingWithBasicAuth(id: number, data: object, username: string, password: string) {
+    const encoded = Buffer.from(`${username}:${password}`).toString('base64');
+    return this.request.put(`/booking/${id}`, { data, headers: { Authorization: `Basic ${encoded}` } });
+  }
+
   partialUpdateBooking(id: number, data: object, token?: string) {
     return this.request.patch(`/booking/${id}`, { data, headers: this.authHeader(token) });
   }
@@ -42,4 +54,5 @@ export class BookingApi {
   private authHeader(token?: string): Record<string, string> {
     return token ? { Cookie: `token=${token}` } : {};
   }
+
 }
