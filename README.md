@@ -30,7 +30,7 @@ I explored the API in Postman first (status codes, auth, how the data behaves), 
 
 Details: [docs/bug-reports.md](docs/bug-reports.md)
 
-Both tests are marked with `test.fail()`. They run every time and are expected to fail while the bug is there. If the API gets fixed, the test will report it so the mark can be removed.
+The two tests check what the API does now (200, and totalpricesaved asnull), and are tagged as known bugs in the report. If the API gets fixed, or starts failing in a different way, CI goes red and the test needs to be updated.
 
 ## Setup
 
@@ -81,9 +81,9 @@ These are not how most APIs work, but the tests follow what this API actually re
 ## Notes
 
 - All requests go through `BookingApi` in `tests/clients`. Tests don't build URLs or headers themselves, so if an endpoint changes I fix it in one place.
-- Each test gets its own token and booking from fixtures, and the booking is deleted after the test. Tests don't depend on each other or on running order. The server resets its data every few minutes, so sharing a booking between tests broke easily when I tried it in Postman.
+- Tests that need an existing booking get it from a fixture, which deletes it after the test. Tests that check creating a booking leave it on the server, since the server resets its data every few minutes anyway. Tests don't depend on each other or on running order. Sharing a booking between tests broke easily when I tried it in Postman.
 - Negative cases also check that nothing changed. For example, after a PUT without a token is rejected, the test reads the booking again and compares it with the original.
-- VAL-01..06 (one missing field each) are one data-driven test that loops over a list of fields.
+- VAL-01..06 (one missing field each) are generated from one list of fields, so each case still has its own name and result in the report.
 - `workers: 1` because the server is shared with other people.
 
 ## Structure

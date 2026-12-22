@@ -33,17 +33,28 @@ for (const { id, field } of missingFieldCases) {
   });
 }
 
-// Bug ที่เจอตอนทำใน Postman: expect เขียนตามที่ควรเป็น และบอกว่าคาดว่าจะ fail
-test('VAL-07 text totalprice should be rejected', async ({ bookingApi }) => {
-  test.fail(true, 'Known bug: API returns 200 and saves totalprice as null');
+// Known bugs (ดู docs/bug-reports.md)
+// เทสต์ 2 ตัวนี้เช็กพฤติกรรมของ bug ที่เป็นอยู่ตอนนี้
+// ถ้า API ถูกแก้ หรือเปลี่ยนไปพังแบบอื่น เทสต์จะ fail ให้รู้ แล้วค่อยกลับมาแก้เทสต์
+test('VAL-07 known bug: text totalprice is accepted and saved as null', {
+  annotation: { type: 'known bug', description: 'Should return 400. See docs/bug-reports.md' },
+}, async ({ bookingApi }) => {
   const response = await bookingApi.createBooking(bookingData({ totalprice: 'abc' }));
-  expect(response.status()).toBe(400);
-});
+  expect(response.status()).toBe(200);
 
-test('BL-01 checkout before checkin should be rejected', async ({ bookingApi }) => {
-  test.fail(true, 'Known bug: API returns 200 and saves the booking');
-  const response = await bookingApi.createBooking(
-    bookingData({ bookingdates: { checkin: '2027-03-10', checkout: '2027-03-05' } })
-  );
-  expect(response.status()).toBe(400);
+  const body = await response.json();
+  expect(body.booking.totalprice).toBeNull();
+
+  const saved = await bookingApi.getBooking(body.bookingid);
+  expect((await saved.json()).totalprice).toBeNull();
+});
+test('BL-01 known bug: checkout before checkin is accepted', {
+  annotation: { type: 'known bug', description: 'Should return 400. See docs/bug-reports.md' },
+}, async ({ bookingApi }) => {
+  const dates = { checkin: '2027-03-10', checkout: '2027-03-05' };
+  const response = await bookingApi.createBooking(bookingData({ bookingdates: dates }));
+  expect(response.status()).toBe(200);
+
+  const body = await response.json();
+  expect(body.booking.bookingdates).toEqual(dates);
 });
