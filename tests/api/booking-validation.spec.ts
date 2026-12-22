@@ -48,6 +48,7 @@ test('VAL-07 known bug: text totalprice is accepted and saved as null', {
   const saved = await bookingApi.getBooking(body.bookingid);
   expect((await saved.json()).totalprice).toBeNull();
 });
+
 test('BL-01 known bug: checkout before checkin is accepted', {
   annotation: { type: 'known bug', description: 'Should return 400. See docs/bug-reports.md' },
 }, async ({ bookingApi }) => {
@@ -57,4 +58,7 @@ test('BL-01 known bug: checkout before checkin is accepted', {
 
   const body = await response.json();
   expect(body.booking.bookingdates).toEqual(dates);
+  
+  const saved = await bookingApi.getBooking(body.bookingid);
+  expect((await saved.json()).bookingdates).toEqual(dates);
 });

@@ -1,6 +1,6 @@
 # Bug reports
 
-Found while exploring the API in Postman, then added as tests with `test.fail()`.
+Found while exploring the API in Postman. Both have a test that checks the current behaviour, so CI shows when it changes.
 
 Environment: https://restful-booker.herokuapp.com (public instance), December 2026
 

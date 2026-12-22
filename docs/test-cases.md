@@ -1,44 +1,45 @@
-# Bug reports
+# Restful-booker – Test Cases
 
-Found while exploring the API in Postman. Both have a test that checks the current behaviour, so CI shows when it changes.
+| | |
+|---|---|
+| ระบบที่ทดสอบ | https://restful-booker.herokuapp.com |
+| เครื่องมือ | Playwright + TypeScript (request API), สำรวจด้วย Postman ก่อน |
+| ข้อมูลเข้าสู่ระบบ | อ่านจาก environment variables (ดู `.env.example`) |
+| ข้อมูลทดสอบ | ทุกเทสต์สร้าง booking ของตัวเองและลบทิ้งหลังจบ เพราะ server รีเซ็ตข้อมูลเป็นระยะและมีคนอื่นใช้ร่วมด้วย |
 
-Environment: https://restful-booker.herokuapp.com (public instance), December 2026
-
----
-
-## VAL-07: Text in totalprice is saved as null
-
-Severity: High
-Test: `tests/api/booking-validation.spec.ts` › VAL-07
-
-Steps
-1. POST /booking with a valid body, but set `"totalprice": "abc"`
-
-Expected
-400 Bad Request. Nothing is saved.
-
-Actual
-200 OK. The booking is created and `totalprice` is `null` in the response.
-
-Notes
-The request looks successful to the caller, but the price is lost. Anything that bills or reports on bookings would get a booking without a price and no error. The validation only checks that the field exists, not its type.
+Status code ในตารางเป็นค่าที่ API ตอบจริง ซึ่งบางตัวไม่ตรงกับมาตรฐานทั่วไป (ดูหัวข้อ API behaviour ใน README)
 
 ---
 
-## BL-01: Checkout before checkin is accepted
+## Health check (HC)
 
-Severity: Medium
-Test: `tests/api/booking-validation.spec.ts` › BL-01
+| ID | Test case | Expected |
+|---|---|---|
+| HC-01 | GET /ping | 201 |
 
-Steps
-1. POST /booking with a valid body, but set
-   `"bookingdates": { "checkin": "2027-03-10", "checkout": "2027-03-05" }`
+## Authentication (AUTH)
 
-Expected
-400 Bad Request. A stay can't end before it starts.
+| ID | Test case | Expected |
+|---|---|---|
+| AUTH-01 | ขอ token ด้วย username และ password ที่ถูกต้อง | 200, ได้ token เป็นข้อความไม่ว่าง |
+| AUTH-02 | ขอ token ด้วยรหัสผ่านผิด | 200, reason เป็น "Bad credentials", ไม่มี token |
+| AUTH-03 | ขอ token ด้วย body ว่าง `{}` | 200, reason เป็น "Bad credentials", ไม่มี token |
 
-Actual
-200 OK. The booking is saved with the dates as sent.
+## Create booking (CRT)
 
-Notes
-The API doesn't check the order of the dates.
+| ID | Test case | Expected |
+|---|---|---|
+| CRT-01 | สร้าง booking ด้วยข้อมูลครบ | 200, bookingid เป็นตัวเลข, ข้อมูลตรงกับที่ส่ง |
+| CRT-02 | สร้าง booking ด้วย body ว่าง `{}` | 500 |
+| CRT-03 | firstname มีช่องว่างหน้าและหลัง | 200, ระบบตัดช่องว่างออก |
+| ERR-01 | ส่ง JSON ที่รูปแบบเสีย (ไม่มี `}` ปิดท้าย) | 400 |
+| SEC-01 | firstname เป็น `<script>alert(1)</script>` | 200, เก็บเป็นข้อความตามที่ส่ง |
+
+## Validation และ business rules (VAL, BL)
+
+| ID | Test case | Expected |
+|---|---|---|
+| VAL-01 | สร้าง booking โดยไม่มี firstname | 500, ไม่มี booking ถูกสร้าง |
+| VAL-02 | สร้าง booking โดยไม่มี lastname | 500, ไม่มี booking ถูกสร้าง |
+| VAL-03 | สร้าง booking โดยไม่มี totalprice | 500, ไม่มี booking ถูกสร้าง |
+| VAL-04 | สร้าง booking โดยไม่มี
