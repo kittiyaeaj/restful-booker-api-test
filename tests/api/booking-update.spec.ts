@@ -112,6 +112,9 @@ test('IDEM-01 same PUT twice gives the same result', async ({ bookingApi, bookin
   expect(first.status()).toBe(200);
   expect(second.status()).toBe(200);
   expect(await second.json()).toEqual(await first.json());
+
+  const saved = await bookingApi.getBooking(booking.id);
+  expect(await saved.json()).toEqual(updatedData);
 });
 
 test('IDEM-02 second DELETE of the same id returns 405', async ({ bookingApi, booking, token }) => {
