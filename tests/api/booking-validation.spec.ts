@@ -33,7 +33,7 @@ for (const { id, field } of missingFieldCases) {
   });
 }
 
-// Bug ที่เจอตอนสำรวจใน Postman: expect เขียนตามที่ควรเป็น และบอกว่าคาดว่าจะ fail
+// Bug ที่เจอตอนทำใน Postman: expect เขียนตามที่ควรเป็น และบอกว่าคาดว่าจะ fail
 test('VAL-07 text totalprice should be rejected', async ({ bookingApi }) => {
   test.fail(true, 'Known bug: API returns 200 and saves totalprice as null');
   const response = await bookingApi.createBooking(bookingData({ totalprice: 'abc' }));
